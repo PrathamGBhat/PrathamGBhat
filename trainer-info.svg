@@ -24,6 +24,10 @@
       .badge-shadow { fill: #53515a; font-size: 9px; font-weight: 700; text-anchor: middle; }
       .val-text { fill: #302d32; letter-spacing: -0.6px; }
       .memo-text { fill: #302d32; letter-spacing: -0.6px; }
+      .memo-ball { opacity: 0; animation: ball-pop 0.3s steps(2, end) forwards; }
+      @keyframes ball-pop { 0% { opacity: 0; } 100% { opacity: 1; } }
+      .type-clip { animation-fill-mode: forwards; }
+      @keyframes type-reveal { 0% { width: 0; } 100% { width: 229px; } }
       .hat-on { opacity: 1; animation: hat-hide 0.7s steps(1, end) forwards; }
       .hat-off { opacity: 0; animation: hat-show 0.7s steps(1, end) forwards; }
       @keyframes hat-hide { 0% { opacity: 1; } 100% { opacity: 0; } }
@@ -37,9 +41,10 @@
         33.33%, 100% { opacity: 0; }
       }
       @media (prefers-reduced-motion: reduce) {
-        .hat-on, .hat-off, .status-item { animation: none; }
-        .hat-on, .status-red { opacity: 1; }
+        .hat-on, .hat-off, .status-item, .memo-ball, .type-clip { animation: none; }
+        .hat-on, .status-red, .memo-ball { opacity: 1; }
         .hat-off { opacity: 0; }
+        .type-clip { width: 229px; }
       }
     </style>
 
@@ -52,6 +57,9 @@
       <rect width="1" height="2" fill="#fafafa"/>
       <rect y="2" width="1" height="2" fill="#e7e4e8"/>
     </pattern>
+
+    <clipPath id="type-clip-0"><rect class="type-clip" x="6" y="111.5" width="0" height="13" style="animation:type-reveal 1.49s steps(31,end) 0.35s forwards"/></clipPath>
+    <clipPath id="type-clip-1"><rect class="type-clip" x="6" y="124.5" width="0" height="13" style="animation:type-reveal 2.69s steps(56,end) 1.89s forwards"/></clipPath>
   </defs>
 
   <rect width="240" height="140" fill="url(#bg-peach)"/>
@@ -132,6 +140,11 @@
   <rect x="3" y="101" width="77" height="8" rx="2" fill="#777781"/>
   <text x="42" y="108" class="badge-shadow">ABOUT ME</text>
   <text x="41" y="107" class="badge-text">ABOUT ME</text>
-  <text x="6" y="120.5" class="memo-text">Hello! This is Pratham G Bhat. </text>
-  <text x="6" y="133.5" class="memo-text">I&#x27;m currently interested in <tspan fill="#c74728">Low-Level</tspan><tspan fill="#c74728"> </tspan><tspan fill="#c74728">Systems</tspan> and <tspan fill="#c74728">LLMs</tspan>. </text>
+  <text x="6" y="120.5" clip-path="url(#type-clip-0)" class="memo-text">Hello! This is Pratham G Bhat. </text>
+  <text x="6" y="133.5" clip-path="url(#type-clip-1)" class="memo-text">I&#x27;m currently interested in <tspan fill="#c74728">Low-Level</tspan><tspan fill="#c74728"> </tspan><tspan fill="#c74728">Systems</tspan> and <tspan fill="#c74728">LLMs</tspan>. </text>
+  <g class="memo-ball" transform="translate(228, 130)">
+    <path fill="#302d32" d="M2 0h4v1H2zm-1 1h1v1H1zm5 0h1v1H6zM0 2h1v4H0zm7 0h1v4H7zM1 6h1v1H1zm5 0h1v1H6zM2 7h4v1H2z"/>
+    <path fill="#df5356" d="M2 1h4v1H2zM1 2h6v2H1z"/>
+    <path fill="#ffffff" d="M1 4h6v2H1zM2 6h4v1H2z"/>
+  </g>
 </svg>
